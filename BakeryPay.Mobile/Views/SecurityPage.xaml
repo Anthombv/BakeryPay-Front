@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BakeryPay.Mobile.Views.SecurityPage"
+             Title="Seguridad">
+    <ScrollView>
+        <VerticalStackLayout Padding="20,18,20,34" Spacing="18">
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Seguridad" Style="{StaticResource SectionTitleLabel}" />
+                <Label Text="Administra tu acceso, huella, rostro y clave."
+                       Style="{StaticResource SectionSubtitleLabel}" />
+            </VerticalStackLayout>
+
+            <Frame Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="16">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="{Binding FullName}" FontAttributes="Bold" FontSize="20" />
+                        <Label Text="{Binding Email}" TextColor="{StaticResource TextMuted}" />
+                    </VerticalStackLayout>
+
+                    <Frame Style="{StaticResource CardFrame}"
+                           BackgroundColor="{StaticResource Surface}"
+                           Margin="0"
+                           Padding="16">
+                        <VerticalStackLayout Spacing="10">
+                            <Label Text="Huella del dispositivo" FontAttributes="Bold" />
+                            <Label Text="Android valida la huella dentro del sensor. BakeryPay solo vincula este dispositivo y no recibe la imagen dactilar."
+                                   TextColor="{StaticResource TextMuted}" />
+                            <Button Text="Registrar huella del dispositivo"
+                                    AutomationId="RegisterFingerprintButton"
+                                    Style="{StaticResource SecondaryButtonStyle}"
+                                    Command="{Binding RegisterDeviceBiometricCommand}" />
+                            <Button Text="Generar y compartir huella sintética de prueba"
+                                    AutomationId="ExportSyntheticFingerprintButton"
+                                    IsVisible="{Binding CanExportSyntheticFingerprint}"
+                                    Style="{StaticResource SecondaryButtonStyle}"
+                                    Command="{Binding ExportSyntheticFingerprintCommand}" />
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <Frame Style="{StaticResource CardFrame}"
+                           BackgroundColor="{StaticResource Accent}"
+                           Margin="0"
+                           Padding="16">
+                        <VerticalStackLayout Spacing="10">
+                            <Label Text="Acceso facial" FontAttributes="Bold" />
+                            <Label Text="{Binding BiometricStatus}" TextColor="{StaticResource TextMuted}" />
+                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                                <Switch IsToggled="{Binding ExportFacialRecord}" />
+                                <Label Grid.Column="1"
+                                       Text="Exportar esta captura en formato ISO/IEC 19794-5"
+                                       VerticalOptions="Center" />
+                            </Grid>
+                            <Button Text="{Binding FacialActionText}"
+                                    Style="{StaticResource PrimaryAccentButtonStyle}"
+                                    Command="{Binding RegisterBiometricCommand}" />
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <Frame Style="{StaticResource CardFrame}"
+                           BackgroundColor="{StaticResource Surface}"
+                           Margin="0"
+                           Padding="16">
+                        <VerticalStackLayout Spacing="12">
+                            <Label Text="Acceso protegido" FontAttributes="Bold" />
+                            <Label Text="Aqui puedes administrar el registro biometrico del dispositivo y actualizar tu clave de acceso."
+                                   TextColor="{StaticResource TextMuted}" />
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <Button Text="Cambiar mi clave"
+                            Style="{StaticResource SecondaryButtonStyle}"
+                            Command="{Binding OpenChangePasswordCommand}" />
+                    <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+                    <Label Text="{Binding Message}" TextColor="{StaticResource PrimaryDark}" />
+                </VerticalStackLayout>
+            </Frame>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
